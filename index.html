@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Lab: Polarization in an Anisotropic (Birefringent) Crystal</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+<body>
+<!-- ALL NUMBERS IN THIS LAB ARE SIMULATED (computed from formulas + 1% random detector noise). NOT real experimental data. -->
+<a-scene lab cursor="rayOrigin: mouse" raycaster="objects: .btn" renderer="antialias: true" background="color: #10141a">
+  <a-assets>
+    <!-- Canvases used as live screens (drawn by JavaScript) -->
+    <canvas id="cvRead"  width="640" height="300"></canvas>
+    <canvas id="cvStat"  width="640" height="200"></canvas>
+    <canvas id="cvGraph" width="640" height="440"></canvas>
+    <canvas id="cvEll"   width="480" height="480"></canvas>
+    <canvas id="cvTab"   width="640" height="560"></canvas>
+    <canvas id="cvRes"   width="640" height="400"></canvas>
+    <canvas id="cvBoard" width="640" height="640"></canvas>
+  </a-assets>
+  <a-light type="ambient" intensity="0.8"></a-light>
+  <a-light type="directional" position="1 4 2" intensity="0.6"></a-light>
+  <a-light type="point" position="0 2.6 -1.6" intensity="0.5"></a-light>
+
+  <a-entity id="rig">
+    <!-- WASD disabled so arrow keys / letters are free for lab shortcuts. Drag mouse to look around. -->
+    <a-camera position="0 1.6 0.2" wasd-controls="enabled: false"></a-camera>
+    <!-- Quest controllers: point the laser at a button and pull the trigger -->
+    <a-entity id="hl" laser-controls="hand: left"  raycaster="objects: .btn; far: 5"></a-entity>
+    <a-entity id="hr" laser-controls="hand: right" raycaster="objects: .btn; far: 5"></a-entity>
+  </a-entity>
+</a-scene>
+
+<script src="script.js"></script>
+
+</body>
+</html>
